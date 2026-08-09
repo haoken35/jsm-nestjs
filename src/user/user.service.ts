@@ -36,8 +36,7 @@ export class UserService {
   createUser(dto: CreateUserDto) {
     const newUser: User = {
       id: this.users.length + 1,
-      name: dto.name,
-      email: '',
+      ...dto,
     };
     this.users.push(newUser);
     return newUser;
